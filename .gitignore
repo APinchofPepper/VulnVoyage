@@ -1,0 +1,5 @@
+.env
+webapp/data/*
+!webapp/data/.keep
+*.pyc
+__pycache__/
