@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><title>Comments</title></head>
+<body>
+<h1>Comments</h1>
+<form method="post">
+  <textarea name="comment" rows="4" cols="50"></textarea><br>
+  <button type="submit">Post comment</button>
+</form>
+
+<h2>Recent</h2>
+<ul>
+  {% for username, comment in rows %}
+    <li><strong>{{ username }}</strong>: {{ comment | safe }}</li>  <!-- safe => intentional XSS -->
+  {% endfor %}
+</ul>
+
+<p><a href="/">Home</a></p>
+</body>
+</html>
